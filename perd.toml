@@ -1,0 +1,19 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# small is 2 vCPU and 8 GiB. The method is pure Python with SQLite, BM25 and a
+# hashing embedder, and needs no GPU. Measured on the session machine, ask and
+# brief take about 6 s on the first call, which builds the demo field of 1,446
+# reports, and well under a second afterwards, with a peak of 91 MiB for the
+# whole Python process. evaluate takes 30 s per seed with a peak of 128 MiB,
+# and benchmark takes 8 s with a peak of 85 MiB. The temporary workspace of the
+# demo field takes about 10 MB of /tmp.
+class = "small"
+
+[workflow]
+summary = "Offline answers over drilling reports with quotes checked word for word, and pre-spud offset-well risk briefs that rank and price recurring NPT, with no language model, on a synthetic demo field or the user's reports."
+tags = ["oil-and-gas", "drilling", "npt", "offset-wells", "retrieval", "rag", "citations", "risk", "offline"]
+category = "Drilling"
+license = "Apache-2.0"
+homepage = "https://github.com/Mechtanium/perd-wellbrief"

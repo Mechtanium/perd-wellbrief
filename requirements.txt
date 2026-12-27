@@ -1,0 +1,5 @@
+# The workflow's own Python dependencies. The build installs perd-worker
+# itself, so it is not listed here. The original lists its dependencies in
+# pyproject.toml, which is kept unchanged.
+pypdf==6.19.0
+pydantic==2.14.4
